@@ -1,17 +1,8 @@
-<section
-  id="about"
-  class="section-shell"
->
-  <div
-    class="section-card grid items-center gap-10 lg:gap-16 lg:grid-cols-[1fr,1.1fr]"
-  >
+<section id="about">
+  <div class="section-card grid items-center gap-10 lg:gap-16 lg:grid-cols-[1fr,1.1fr]">
     <div class="relative mx-auto w-full max-w-sm">
-      <div
-        class="relative overflow-hidden rounded-3xl border border-slate-100 bg-gradient-to-br from-slate-50 to-white shadow-lg shadow-sky-100/40"
-      >
-        <div
-          class="absolute inset-0 -z-10 bg-gradient-to-tr from-sky-100 via-transparent to-transparent blur-3xl"
-        ></div>
+      <div class="relative overflow-hidden rounded-3xl border border-slate-100 bg-gradient-to-br from-slate-50 to-white shadow-lg shadow-sky-100/40">
+        <div class="absolute inset-0 -z-10 bg-gradient-to-tr from-sky-100 via-transparent to-transparent blur-3xl"></div>
           <button
             type="button"
             id="about-image-toggle"
@@ -22,7 +13,7 @@
             <span class="about-flip-inner relative block h-full w-full">
               <img
                 alt="Developer terminal illustration"
-                class="about-flip-face collection-image absolute inset-0 h-full"
+                class="about-flip-face absolute inset-0 h-full"
                 src="{{ url_for('static', filename='images/about.webp') }}"
                 width="1200"
                 height="1200"
@@ -31,7 +22,7 @@
               />
               <img
                 alt="Portrait of Catalin Bota"
-                class="about-flip-face about-flip-back collection-image absolute inset-0 h-full"
+                class="about-flip-face about-flip-back absolute inset-0 h-full"
                 src="{{ url_for('static', filename='images/me.webp') }}"
                 width="1024"
                 height="1024"
@@ -98,37 +89,14 @@
 
       <!-- Tags -->
       <div class="flex flex-wrap gap-3">
-        <span
-          class="rounded-full border border-slate-200 bg-slate-100 px-4 py-2 text-sm text-slate-700 shadow-sm"
-          >Product Engineering</span
-        >
-        <span
-          class="rounded-full border border-slate-200 bg-slate-100 px-4 py-2 text-sm text-slate-700 shadow-sm"
-          >Technical Leadership</span
-        >
-        <span
-          class="rounded-full border border-slate-200 bg-slate-100 px-4 py-2 text-sm text-slate-700 shadow-sm"
-          >AI &amp; Automation</span
-        >
-        <span
-          class="rounded-full border border-slate-200 bg-slate-100 px-4 py-2 text-sm text-slate-700 shadow-sm"
-          >Embedded Development</span
-        >
-        <span
-          class="rounded-full border border-slate-200 bg-slate-100 px-4 py-2 text-sm text-slate-700 shadow-sm"
-          >Cross-platform Apps</span
-        >
-        <span
-          class="rounded-full border border-slate-200 bg-slate-100 px-4 py-2 text-sm text-slate-700 shadow-sm"
-          >Educational Tech</span
-        >
+        {% for tag in specialties %}
+        <span class="rounded-full border border-slate-200 bg-slate-100 px-4 py-2 text-sm text-slate-700 shadow-sm">{{ tag }}</span>
+        {% endfor %}
       </div>
     </div>
 
     <!-- Info Card -->
-    <div
-      class="col-span-full grid gap-4 rounded-3xl border border-slate-100 bg-gradient-to-br from-slate-50 to-white p-5 text-sm text-slate-700 shadow-md shadow-sky-100/40 sm:grid-cols-2 sm:p-6 lg:grid-cols-[1fr,1.3fr,1.2fr,2fr]"
-    >
+    <div class="col-span-full grid gap-4 rounded-3xl border border-slate-100 bg-gradient-to-br from-slate-50 to-white p-5 text-sm text-slate-700 shadow-md shadow-sky-100/40 sm:grid-cols-2 sm:p-6 lg:grid-cols-[1fr,1.3fr,1.2fr,2fr]">
       <div>
         <p class="font-semibold text-slate-900">Name</p>
         <p>Catalin Bota</p>
@@ -161,18 +129,3 @@
     </div>
   </div>
 </section>
-
-<script>
-  const aboutImageToggle = document.getElementById('about-image-toggle');
-
-  if (aboutImageToggle) {
-    aboutImageToggle.addEventListener('click', () => {
-      const isFlipped = aboutImageToggle.classList.toggle('is-flipped');
-      aboutImageToggle.setAttribute('aria-pressed', String(isFlipped));
-      aboutImageToggle.setAttribute(
-        'aria-label',
-        isFlipped ? 'Show developer illustration' : 'Show portrait of Catalin Bota'
-      );
-    });
-  }
-</script>

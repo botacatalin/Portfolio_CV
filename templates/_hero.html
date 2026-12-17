@@ -1,33 +1,12 @@
-<section
-  class="section-shell"
-  id="hero"
->
-  <div
-    class="section-card grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10 xl:gap-16"
-  >
+{% set resume_url = url_for('static', filename='docs/CV_CatalinBota_En_2026.pdf') %}
+<section id="hero">
+  <div class="section-card grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10 xl:gap-16">
     <div class="min-w-0 space-y-8 sm:space-y-10">
       <!-- Tags -->
       <div class="flex flex-wrap gap-3">
-        <span
-          class="inline-flex items-center rounded-full px-3 py-1.5 text-xs font-medium text-sky-700 shadow-sm"
-        >
-          Engineer
-        </span>
-        <span
-          class="inline-flex items-center rounded-full px-3 py-1.5 text-xs font-medium text-sky-700 shadow-sm"
-        >
-          Maker
-        </span>
-        <span
-          class="inline-flex items-center rounded-full px-3 py-1.5 text-xs font-medium text-sky-700 shadow-sm"
-        >
-          Mentor
-        </span>
-        <span
-          class="inline-flex items-center rounded-full px-3 py-1.5 text-xs font-medium text-sky-700 shadow-sm"
-        >
-          Explorer
-        </span>
+        {% for tag in roles %}
+        <span class="inline-flex items-center rounded-full px-3 py-1.5 text-xs font-medium text-sky-700 shadow-sm">{{ tag }}</span>
+        {% endfor %}
       </div>
 
       <!-- Heading -->
@@ -49,9 +28,7 @@
       <!-- Buttons -->
       <div class="flex flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap sm:items-center">
         <!-- Unified Resume Actions -->
-        <div
-          class="inline-flex w-full items-center justify-center rounded-full border border-slate-300 bg-white text-sm font-semibold text-slate-700 shadow-sm overflow-hidden sm:w-auto"
-        >
+        <div class="inline-flex w-full items-center justify-center rounded-full border border-slate-300 bg-white text-sm font-semibold text-slate-700 shadow-sm overflow-hidden sm:w-auto">
           <button
             type="button"
             id="view-resume-btn"
@@ -63,7 +40,7 @@
           <a
             class="flex items-center justify-center gap-2 px-5 py-3 transition hover:bg-sky-50 hover:text-sky-600"
             download
-            href="{{ url_for('static', filename='docs/CV_CatalinBota_En_2026.pdf') }}"
+            href="{{ resume_url }}"
           >
             <i class="fa-solid fa-download"></i>
           </a>
@@ -80,15 +57,11 @@
     </div>
 
     <div class="relative flex min-w-0 w-full flex-col items-center">
-      <div
-        class="relative mx-auto w-full overflow-hidden rounded-3xl border border-slate-100 bg-gradient-to-br from-white to-slate-50 p-4 shadow-lg shadow-sky-100/50 sm:p-6 lg:p-8"
-      >
-        <div
-          class="absolute inset-0 -z-10 bg-gradient-to-tr from-sky-100 via-transparent to-transparent blur-3xl"
-        ></div>
+      <div class="relative mx-auto w-full overflow-hidden rounded-3xl border border-slate-100 bg-gradient-to-br from-white to-slate-50 p-4 shadow-lg shadow-sky-100/50 sm:p-6 lg:p-8">
+        <div class="absolute inset-0 -z-10 bg-gradient-to-tr from-sky-100 via-transparent to-transparent blur-3xl"></div>
           <img
             alt="Laptop displaying source code in a bright workspace"
-            class="collection-image mx-auto aspect-square"
+            class="mx-auto aspect-square"
             src="{{ url_for('static', filename='images/laptop.webp') }}"
             width="800"
             height="800"
@@ -98,9 +71,7 @@
       </div>
 
       <!-- Social links -->
-      <div
-        class="mt-8 flex flex-wrap justify-center lg:justify-end gap-5 text-xl text-slate-500"
-      >
+      <div class="mt-8 flex flex-wrap justify-center lg:justify-end gap-5 text-xl text-slate-500">
         <a
           aria-label="GitHub Profile"
           class="transition hover:text-sky-600"
@@ -143,7 +114,7 @@
     <div class="relative bg-white rounded-2xl overflow-hidden animate-fadeIn">
       <!-- Object with Fallback -->
       <object
-        data="{{ url_for('static', filename='docs/CV_CatalinBota_En_2026.pdf') }}"
+        data="{{ resume_url }}"
         type="application/pdf"
         class="h-[70vh] w-full rounded-b-2xl sm:h-[80vh]"
       >
@@ -154,7 +125,7 @@
           <p class="text-sm">
             You can
             <a
-              href="{{ url_for('static', filename='docs/CV_CatalinBota_En_2026.pdf') }}"
+              href="{{ resume_url }}"
               download
               class="text-sky-600 underline hover:text-sky-500"
               >download the resume here</a
@@ -173,14 +144,4 @@
       </button>
     </div>
   </dialog>
-
-  <!-- JS -->
-  <script>
-    const viewBtn = document.getElementById("view-resume-btn");
-    const closeBtn = document.getElementById("close-resume-btn");
-    const modal = document.getElementById("resume-modal");
-    viewBtn.addEventListener("click", () => modal.showModal());
-    closeBtn.addEventListener("click", () => modal.close());
-  </script>
-
 </section>

@@ -1,0 +1,180 @@
+{
+  "skills": [
+    {
+      "title": "Platform & Domain Engineering",
+      "description": "Domain-Specific-Languages & Code-Generation",
+      "tags": [
+        "Xtext / Xtend · DSL & Code Generation",
+        "IEC 61131-3 · Industrial Automation",
+        "C / MicroPython / CircuitPython · Embedded Systems Programming"
+      ]
+    },
+    {
+      "title": "General Purpose Languages",
+      "description": "Programming languages across different ecosystems.",
+      "tags": [
+        "Java · Enterprise Applications",
+        "Python · Web, Automation & AI"
+      ]
+    },
+    {
+      "title": "DevOps & Infrastructure",
+      "description": "Packaging and isolating applications for consistent deployments.",
+      "tags": [
+        "Docker · Containerization",
+        "Kubernetes · Orchestration",
+        "Akamai Cloud · Cloud Infrastructure",
+        "n8n · Workflow Automation"
+      ]
+    },
+    {
+      "title": "Eclipse Platform & RCP Development",
+      "description": "Rich Client Platform applications for custom tooling and DSL editors.",
+      "tags": [
+        "Eclipse RCP · Desktop Applications",
+        "Eclipse Plugins · Custom Tooling"
+      ]
+    },
+    {
+      "title": "AI & LLM Integration",
+      "description": "Amplifying software products and development workflows with practical AI capabilities.",
+      "tags": [
+        "Multi-model LLM Integration(OpenRouter)",
+        "AI-Assisted Development"
+      ]
+    },
+    {
+      "title": "Web Application Development",
+      "description": "End-to-end development of responsive, data-driven web applications — from clean front-end design to efficient, reliable data management.",
+      "tags": [
+        "HTML5 / JavaScript · Front End",
+        "Tailwind CSS · Responsive UI",
+        "SQLite / H2 / Oracle · Data"
+      ]
+    },
+    {
+      "title": "Core Technical & Architectural Expertise",
+      "description": "Expertise in scalable system design, distributed architectures, and API-driven applications.",
+      "tags": [
+        "Architecture & Design Patterns",
+        "API Design, Security & Integration",
+        "Scalability & Performance"
+      ]
+    },
+    {
+      "title": "Testing & QA",
+      "description": "Ensuring code correctness, performance, and user experience through automated and manual testing.",
+      "tags": [
+        "JUnit / Mockito · Unit Testing",
+        "SWTBot · UI Automation"
+      ]
+    },
+    {
+      "title": "Engineering Workflow & Delivery",
+      "description": "Supporting collaborative development with reliable source control, build automation, continuous integration, and delivery planning.",
+      "tags": [
+        "Git / GitHub / Bitbucket · Source Control",
+        "Maven / Gradle · Build Automation",
+        "TeamCity / Gitlab / Jenkins · Continuous Integration",
+        "Jira · Delivery Planning"
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "year": "2025",
+      "title": "Lead Software Engineer",
+      "company_dates": "REGNOLOGY • December 2025 – Present",
+      "description": "Implemented Regulatory Tax Hub solutions aligned with CARF (Crypto-Asset Reporting Framework) regulation requirements, leveraging Kubernetes and Google Cloud infrastructure for scalable, secure, and resilient deployments."
+    },
+    {
+      "year": "2017",
+      "title": "Technical Owner",
+      "company_dates": "WOLTERS KLUWER • January 2017 – December 2025",
+      "description": "Leading the development of core features, mentoring developers, and building domain-specific tools for enterprise-scale solutions in an Agile/Scrum environment."
+    },
+    {
+      "year": "2011",
+      "title": "Software Developer",
+      "company_dates": "ALTRAN (NSPYRE) • December 2011 – December 2016",
+      "description": "Worked on OLED research automation and later led the development of Eclipse-based engineering tools using model-driven engineering principles."
+    },
+    {
+      "year": "2007",
+      "title": "Project Engineer",
+      "company_dates": "EMERSON • November 2007 – December 2011",
+      "description": "Managed system design, configuration, and testing for DeltaV control systems and integrated automation solutions."
+    },
+    {
+      "year": "2007",
+      "title": "Web Developer",
+      "company_dates": "BITSTONE • January 2007 – November 2007",
+      "description": "Developed client websites and CMS-based solutions emphasizing usability and maintainability."
+    }
+  ],
+  "featured": [
+    {
+      "domain": "edu.nodes.ro",
+      "alt": "edu.nodes.ro",
+      "description": "Whether you’re a teacher seeking extra classroom activities, a parent looking for interactive resources for your kids, or simply curious to explore a topic further, your learning journey continues here.",
+      "webp": true
+    },
+    {
+      "domain": "time4all.nodes.ro",
+      "alt": "Time4All meeting and event scheduler",
+      "description": "Coordinate meetings and events across time zones. Share a few possible times, collect availability, and find the best time for everyone—no account needed.",
+      "webp": false
+    },
+    {
+      "domain": "glowgrid.nodes.ro",
+      "alt": "glowgrid.nodes.ro",
+      "description": "Learn by building interactive hardware projects. Set up your board, explore programs, and bring your ideas to life with GlowGrid.",
+      "webp": true
+    }
+  ],
+  "repositories": [
+    {
+      "title": "RCP Desktop Apps",
+      "tags": [
+        "Java",
+        "Eclipse RCP",
+        "Desktop"
+      ],
+      "url": "https://github.com/nodes-ro/nodes-rcp-desktop",
+      "description": "Eclipse RCP desktop application template for modular, cross-platform desktop apps."
+    },
+    {
+      "title": "AI & Automation",
+      "tags": [
+        "OpenRouter",
+        "OpenCode"
+      ],
+      "url": "https://github.com/botacatalin/opencode-ai-env",
+      "description": "Exploring AI agents and automation workflows to build AI-assisted applications and improve software development processes."
+    }
+  ],
+  "books": [
+    [
+      "Povestim cu calculatorul",
+      "PovestimCuCalculatorul"
+    ],
+    [
+      "Micii ingineri - O Introducere in lumea electronicii",
+      "MiciiIngineri"
+    ]
+  ],
+  "roles": [
+    "Engineer",
+    "Maker",
+    "Mentor",
+    "Explorer"
+  ],
+  "specialties": [
+    "Product Engineering",
+    "Technical Leadership",
+    "AI & Automation",
+    "Embedded Development",
+    "Cross-platform Apps",
+    "Educational Tech"
+  ]
+}

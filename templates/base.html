@@ -9,77 +9,8 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <style>
-    html {
-      font-size: 112.5%;
-      scroll-behavior: smooth;
-      scroll-padding-top: 5.5rem;
-    }
-
-    body {
-      font-family: "Poppins", sans-serif;
-      overflow-x: hidden;
-    }
-
-    img,
-    picture,
-    object {
-      max-width: 100%;
-    }
-
-    .section-shell {
-      @apply relative bg-gradient-to-b from-white to-sky-50/30 px-4 py-4 sm:px-8 sm:py-8 lg:px-12 lg:py-10;
-    }
-    .section-card {
-      @apply mx-auto rounded-3xl border border-slate-100 bg-white p-5 shadow-xl shadow-sky-100/40 sm:p-8 lg:p-10;
-    }
-    .collection-image {
-      @apply w-full rounded-2xl border border-sky-100/70 bg-white object-cover shadow-sm;
-    }
-    .about-flip {
-      perspective: 75rem;
-    }
-    .about-flip-inner {
-      transform-style: preserve-3d;
-      transition: transform 0.6s cubic-bezier(0.2, 0.75, 0.25, 1);
-    }
-    .about-flip.is-flipped .about-flip-inner {
-      transform: rotateY(180deg);
-    }
-    .about-flip-face {
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-    }
-    .about-flip-back {
-      transform: rotateY(180deg);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .about-flip-inner {
-        transition-duration: 0.01ms;
-      }
-    }
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: scale(0.95);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-    .animate-fadeIn {
-      animation: fadeIn 0.3s ease-out;
-    }
-
-    @media (max-width: 639px) {
-      .section-card {
-        border-radius: 1.5rem;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='portfolio.css') }}">
+  <script defer src="{{ url_for('static', filename='portfolio.js') }}"></script>
   <script defer src="https://analytics.nodes.ro/script.js" data-website-id="2486ed57-f1ea-4f30-8718-31c4c4e923e1"></script>
 </head>
 
@@ -87,7 +18,7 @@
 
   <!-- Navbar -->
   <nav class="sticky top-0 z-50 border-b border-slate-200 bg-white/80 backdrop-blur supports-[backdrop-filter]:bg-white/60">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:py-4">
+    <div class="mx-auto flex flex-wrap max-w-6xl items-center justify-between px-4 py-3 sm:py-4">
       <a class="text-2xl font-semibold tracking-tight text-slate-900" href="#hero">
         <span class="text-sky-600">Port</span><span class="font-bold">folio</span>
       </a>
@@ -97,21 +28,10 @@
         <span class="sr-only">Toggle navigation</span>
         <i class="fa-solid fa-bars"></i>
       </button>
-      <ul class="hidden items-center gap-6 text-base font-medium text-slate-700 lg:flex" id="main-navigation">
-        <li><a class="transition hover:text-sky-600" href="#hero">Home</a></li>
-        <li><a class="transition hover:text-sky-600" href="#about">About</a></li>
-        <li><a class="transition hover:text-sky-600" href="#projects">Projects</a></li>
-        <li><a class="transition hover:text-sky-600" href="#skills">Skills</a></li>
-        <li><a class="transition hover:text-sky-600" href="#contact">Contact</a></li>
-      </ul>
-    </div>
-    <div class="mx-auto max-w-6xl px-4 pb-4 lg:hidden">
-      <ul class="hidden flex-col gap-3 rounded-2xl border border-slate-200 bg-white/90 p-4 text-sm font-medium text-slate-700" id="mobile-menu">
-        <li><a class="block rounded-xl px-3 py-2 transition hover:bg-slate-100 hover:text-sky-600" href="#hero">Home</a></li>
-        <li><a class="block rounded-xl px-3 py-2 transition hover:bg-slate-100 hover:text-sky-600" href="#about">About</a></li>
-        <li><a class="block rounded-xl px-3 py-2 transition hover:bg-slate-100 hover:text-sky-600" href="#projects">Projects</a></li>
-        <li><a class="block rounded-xl px-3 py-2 transition hover:bg-slate-100 hover:text-sky-600" href="#skills">Skills</a></li>
-        <li><a class="block rounded-xl px-3 py-2 transition hover:bg-slate-100 hover:text-sky-600" href="#contact">Contact</a></li>
+      <ul class="hidden w-full flex-col gap-3 pt-4 text-sm font-medium text-slate-700 lg:flex lg:w-auto lg:flex-row lg:items-center lg:gap-6 lg:pt-0 lg:text-base" id="main-navigation">
+        {% for anchor, label in [('hero', 'Home'), ('about', 'About'), ('projects', 'Projects'), ('skills', 'Skills'), ('contact', 'Contact')] %}
+        <li><a class="block rounded-xl px-3 py-2 transition hover:bg-slate-100 hover:text-sky-600 lg:p-0 lg:hover:bg-transparent" href="#{{ anchor }}">{{ label }}</a></li>
+        {% endfor %}
       </ul>
     </div>
   </nav>
@@ -126,25 +46,5 @@
     © 2025-2026 Catalin Bota. All rights reserved.
   </footer>
 
-  <script>
-    const menuToggle = document.getElementById('menu-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-
-    if (menuToggle && mobileMenu) {
-      menuToggle.addEventListener('click', () => {
-        const isHidden = mobileMenu.classList.toggle('hidden');
-        menuToggle.setAttribute('aria-expanded', String(!isHidden));
-        menuToggle.innerHTML = isHidden ? '<i class="fa-solid fa-bars"></i>' : '<i class="fa-solid fa-xmark"></i>';
-      });
-
-      mobileMenu.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-          mobileMenu.classList.add('hidden');
-          menuToggle.setAttribute('aria-expanded', 'false');
-          menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
-        });
-      });
-    }
-  </script>
 </body>
 </html>
