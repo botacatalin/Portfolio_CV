@@ -3,11 +3,19 @@ set -euo pipefail
 
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 
+trap 'echo "SECURITY SCAN NOT RUN — Deployment stopped before Docker Scout started." >&2' EXIT
+
+if [[ ${1:-} != --after-pull ]]; then
+    echo "Security scan required. Updating deployment files..."
+    git pull --ff-only
+    # Run the freshly pulled script, even when this file changed.
+    exec bash ./deploy.sh --after-pull
+fi
+
 IMAGE="me:0.0.1"
 CANDIDATE="me:candidate"
 
-git pull --ff-only
-
+echo "Security scan pending — Docker Scout will run after the build."
 docker build --pull --no-cache -t "$CANDIDATE" .
 image_id=$(docker image inspect --format '{{.Id}}' "$CANDIDATE")
 
@@ -15,6 +23,7 @@ mkdir -p security-reports
 report="security-reports/$(date -u +%Y%m%dT%H%M%SZ)-$$.txt"
 printf '\n=== Docker Scout security scan ===\nImage: %s\n' "$image_id" | tee "$report"
 status=0
+trap - EXIT
 docker scout cves --details --exit-code "local://$image_id" 2>&1 | tee -a "$report" || status=$?
 
 case "$status" in
