@@ -49,5 +49,3 @@ instance/
 
 # macOS
 .DS_Store
-
-/security-reports/
