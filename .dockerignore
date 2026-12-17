@@ -1,0 +1,7 @@
+*
+!requirements.txt
+!app.py
+!portfolio.json
+!static
+!templates
+**/.DS_Store

@@ -6,18 +6,16 @@ cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 IMAGE="me:0.0.1"
 
 git pull --ff-only
-docker info >/dev/null
 
-# Remove the previous deployment so its container releases port 8006.
-if docker image inspect "$IMAGE" >/dev/null 2>&1; then
-    containers=$(docker ps -aq --filter "ancestor=$IMAGE")
-    while IFS= read -r container; do
-        if [[ -n "$container" ]]; then
-            docker rm -f "$container"
-        fi
-    done <<< "$containers"
-    docker rmi -f "$IMAGE"
-fi
-
+# Capture the current containers before the build moves the image tag.
+containers=$(docker ps -aq --filter "ancestor=$IMAGE")
 docker build -t "$IMAGE" .
+
+# Keep the site running until the replacement image is ready.
+while IFS= read -r container; do
+    if [[ -n "$container" ]]; then
+        docker rm -f "$container"
+    fi
+done <<< "$containers"
+
 docker run -d -p 8006:8006 "$IMAGE"
