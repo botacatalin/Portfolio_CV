@@ -15,16 +15,28 @@ fi
 IMAGE="me:0.0.1"
 CANDIDATE="me:candidate"
 
+mkdir -p security-reports
+report="security-reports/$(date -u +%Y%m%dT%H%M%SZ)-$$.txt"
+echo "Checking Docker Scout availability..." | tee "$report"
+if ! help_text=$(docker scout cves --help 2>&1) || [[ $help_text != *--exit-code* ]]; then
+    {
+        echo "DEPLOYMENT BLOCKED — Docker Scout is missing or incompatible."
+        echo "Install or update Docker Scout for the deployment user."
+        echo "https://docs.docker.com/scout/install/"
+        echo "Verify with: docker scout cves --help"
+        echo "Full report: $PWD/$report"
+    } | tee -a "$report" >&2
+    exit 1
+fi
+
 echo "Security scan pending — Docker Scout will run after the build."
 docker build --pull --no-cache -t "$CANDIDATE" .
 image_id=$(docker image inspect --format '{{.Id}}' "$CANDIDATE")
 
-mkdir -p security-reports
-report="security-reports/$(date -u +%Y%m%dT%H%M%SZ)-$$.txt"
-printf '\n=== Docker Scout security scan ===\nImage: %s\n' "$image_id" | tee "$report"
+printf '\n=== Docker Scout security scan ===\nImage: %s\n' "$image_id" | tee -a "$report"
 status=0
 trap - EXIT
-docker scout cves --details --exit-code "local://$image_id" 2>&1 | tee -a "$report" || status=$?
+docker scout cves --exit-code "local://$image_id" 2>&1 | tee -a "$report" || status=$?
 
 case "$status" in
     0)
