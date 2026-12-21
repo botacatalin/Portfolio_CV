@@ -9,11 +9,12 @@ RUN apk upgrade --no-cache sqlite-libs \
     && adduser -S -D -H -u 10001 -G portfolio portfolio
 
 FROM base AS build
+ENV PIP_NO_CACHE_DIR=1
 RUN mkdir /opt/venv && chown portfolio:portfolio /opt/venv
 COPY requirements.txt .
 USER 10001:10001
 RUN python -m venv /opt/venv \
-    && python -m pip install --no-cache-dir -r requirements.txt \
+    && python -m pip install -r requirements.txt \
     && python -m pip check \
     && python -m pip uninstall -y pip
 
